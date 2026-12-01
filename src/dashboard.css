@@ -62,9 +62,36 @@
   .slide img{scale:1}
 }
 
+/* Заросли вокруг обложки. Слои уходят при прокрутке медленнее (лианы, папоротник)
+   или быстрее (пальмы переднего плана) страницы — отсюда глубина. */
+.canopy{position:absolute;inset:0 0 auto;height:clamp(640px,62vw,980px);z-index:0;pointer-events:none;--sy:0}
+.canopy img{position:absolute;height:auto;will-change:transform}
+.canopy-vines{top:-8px;left:0;width:100%;min-width:1100px;transform-origin:top;translate:0 calc(var(--sy)*.12px);animation:sway 9s ease-in-out infinite alternate}
+.canopy-fern{top:-40px;right:-2px;width:min(720px,50vw);filter:brightness(.78) saturate(.9);translate:0 calc(var(--sy)*.08px)}
+.canopy-palms{top:clamp(200px,24vw,380px);right:-70px;width:clamp(240px,24vw,420px);filter:blur(2px) brightness(.85);translate:0 calc(var(--sy)*-.18px)}
+.rays{position:absolute;top:0;right:8%;width:60%;height:100%;opacity:.35;mix-blend-mode:screen;
+  background:repeating-linear-gradient(112deg,#f0a24e00 0 60px,#f6c98a26 60px 90px,#f0a24e00 90px 170px);
+  mask-image:radial-gradient(ellipse at 70% 10%,#000 0%,transparent 65%);animation:rays 14s ease-in-out infinite alternate}
+@keyframes sway{from{transform:skewX(-.7deg)}to{transform:skewX(.7deg)}}
+@keyframes rays{from{opacity:.22}to{opacity:.4}}
+.vb-bar,.vb-hero,.vb-grid{position:relative;z-index:1}
+.vb-bar{z-index:10}
+.tuft{position:absolute;z-index:2;height:auto;pointer-events:none}
+.tuft-online{width:170px;right:-48px;top:-104px;rotate:10deg}
+.tuft-news{width:160px;left:-50px;top:-98px;rotate:-12deg;scale:-1 1}
+@media (prefers-reduced-motion:reduce){.canopy-vines,.rays{animation:none}}
+
+/* Под пологом: шаги «Как попасть» в полутени, лианы свисают по краям, справа листья переднего плана */
+.understory{position:relative;isolation:isolate;overflow:clip;margin-top:clamp(24px,3vw,48px);padding-bottom:clamp(24px,4vw,64px);
+  background:radial-gradient(ellipse 40% 30% at 22% 38%,#f0a24e12,transparent),radial-gradient(ellipse 30% 25% at 70% 70%,#8fb27a10,transparent)}
+.understory img{position:absolute;z-index:-1;height:auto;pointer-events:none}
+.us-vines{top:-4px;left:0;width:100%;height:clamp(150px,17vw,250px)!important;object-fit:cover;object-position:top center;scale:-1 1;opacity:.75;filter:brightness(.7);mask-image:linear-gradient(#000 55%,transparent)}
+.us-palms{right:-120px;bottom:-80px;width:clamp(220px,22vw,380px);rotate:200deg;filter:blur(2.5px) brightness(.9);opacity:.9}
+.understory .steps{padding-top:clamp(120px,14vw,200px)}
+
 /* Сетка панелей: новости слева во всю высоту, справа онлайн и тройка лидеров */
 .vb-grid{width:var(--page);margin:0 auto;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);grid-template-rows:auto 1fr;gap:16px}
-.vb-panel{min-width:0;padding:clamp(18px,2vw,28px);border:1px solid var(--line);border-radius:20px;background:#0c2523e8;box-shadow:0 24px 60px #0006}
+.vb-panel{position:relative;min-width:0;padding:clamp(18px,2vw,28px);border:1px solid var(--line);border-radius:20px;background:#0c2523e8;box-shadow:0 24px 60px #0006}
 .vb-news{grid-row:span 2;display:flex;flex-direction:column;gap:18px}
 .vb-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:4px}
 .vb-head h2{display:flex;align-items:center;gap:12px;font-size:clamp(28px,2.4vw,36px)}
@@ -109,6 +136,11 @@
   .vb-news{grid-row:auto}
 }
 @media (max-width:720px){
+  .us-palms{display:none}
+  .canopy-palms{display:none}
+  .canopy-fern{width:75vw;right:-2px;top:-20px}
+  .tuft-news{width:110px;left:-30px;top:-68px}
+  .tuft-online{width:110px;right:-30px;top:-70px}
   .stage{min-height:min(520px,125vw)}
   .stage-nav{display:none}
   .slide:after{background:linear-gradient(to top,#061719 0%,#061719d9 40%,#06171900 72%)}

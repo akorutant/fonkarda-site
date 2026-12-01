@@ -4,11 +4,13 @@ import {server} from '../components/Hero'
 import {DISCORD_INVITE,art} from '../lib/site'
 import {DiscordIcon} from '../components/DiscordIcon'
 import {Panel,type PanelContent} from '../components/Panel'
+import {Footer} from '../components/Footer'
 import {Steps} from '../components/Steps'
 import {NewsCarousel} from '../features/news/Carousel'
 import {openArchive} from '../features/news/Archive'
 import {players} from '../features/players/data'
 import {PlayerCard} from '../features/players/PlayerCard'
+import {JungleCanopy,Tuft} from './Jungle'
 import '../dashboard.css'
 
 export default function DashboardApp() {
@@ -17,6 +19,7 @@ export default function DashboardApp() {
   return <div className="vb">
     <a className="skip" href="#main">Перейти к содержимому</a>
     <img className="vb-photo" src={art('flight.jpg')} alt="" width="1600" height="899" fetchPriority="high"/>
+    <JungleCanopy/>
     <header className="vb-bar">
       <a className="brand" href="#top"><img src={art('fonkarda-icon.png')} width="40" height="40" alt=""/>Fonkarda</a>
       <nav aria-label="Разделы"><a href="#top" aria-current="page">Главная</a><a href="#news">Новости</a><a href="#players">Игроки</a><a href="#start">Как начать</a></nav>
@@ -36,12 +39,14 @@ export default function DashboardApp() {
 
       <div className="vb-grid">
         <section id="news" className="vb-panel vb-news" aria-labelledby="vb-news-title">
+          <Tuft className="tuft-news"/>
           <div className="vb-head"><h2 id="vb-news-title"><Leaf aria-hidden="true"/>Новости острова</h2>
             <button className="vb-more" onClick={()=>openArchive(setPanel)}>Все новости</button></div>
           <NewsCarousel open={setPanel} blocked={!!panel}/>
         </section>
 
         <section className="vb-panel vb-online" aria-labelledby="vb-online-title">
+          <Tuft className="tuft-online"/>
           <div className="vb-head"><h2 id="vb-online-title">Онлайн сервера</h2><p className="vb-chip"><span className="pulse" aria-hidden="true"/>Сервер в сети</p></div>
           <dl className="vb-stats">
             <div><dt><Users aria-hidden="true"/>Игроков на острове</dt><dd><strong>{server.online}</strong> из {server.slots}</dd>
@@ -65,15 +70,13 @@ export default function DashboardApp() {
         </section>
       </div>
 
-      <Steps/>
-    </main>
-    <footer className="footer">
-      <img className="footer-roots" src={art('roots.png')} alt="" width="1500" height="500"/>
-      <div className="footer-row">
-        <p><strong>Fonkarda</strong> — фанатское сообщество, не связанное с разработчиками Beasts of Bermuda.</p>
-        <p>Цифры онлайна и рейтинга пока демонстрационные. Скриншоты игры — Sastrei Studios, страница Beasts of Bermuda в Steam.</p>
+      <div className="understory">
+        <img className="us-vines" src={art('jungle/vines.svg')} alt="" aria-hidden="true" width="1600" height="620" loading="lazy"/>
+        <img className="us-palms" src={art('jungle/front-right.svg')} alt="" aria-hidden="true" width="700" height="1000" loading="lazy"/>
+        <Steps/>
       </div>
-    </footer>
+    </main>
+    <Footer/>
     {panel && <Panel content={panel} close={()=>setPanel(null)}/>}
   </div>
 }

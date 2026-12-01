@@ -3,6 +3,7 @@ import {Hero} from './components/Hero'
 import {DISCORD_INVITE,art} from './lib/site'
 import {DiscordIcon} from './components/DiscordIcon'
 import {Panel,type PanelContent} from './components/Panel'
+import {Footer} from './components/Footer'
 import {Steps} from './components/Steps'
 import {News} from './features/news/News'
 import {Players} from './features/players/Players'
@@ -24,13 +25,7 @@ export default function App() {
       <Players open={setPanel}/>
       <Steps/>
     </main>
-    <footer className="footer">
-      <img className="footer-roots" src={art('roots.png')} alt="" width="1500" height="500"/>
-      <div className="footer-row">
-        <p><strong>Fonkarda</strong> — фанатское сообщество, не связанное с разработчиками Beasts of Bermuda.</p>
-        <p>Цифры онлайна и рейтинга пока демонстрационные. Скриншоты игры — Sastrei Studios, страница Beasts of Bermuda в Steam.</p>
-      </div>
-    </footer>
+    <Footer/>
     {panel && <Panel content={panel} close={()=>setPanel(null)}/>}
   </>
 }

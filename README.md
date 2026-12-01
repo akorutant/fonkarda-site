@@ -46,7 +46,9 @@ Workflow `.github/workflows/pages.yml` собирает вариант B при 
 | `src/features/players/` | Данные рейтинга и карточка профиля |
 | `src/lib/site.ts` | Ссылка-приглашение в Discord и пути к картинкам |
 | `src/site.css` | Токены палитры, шрифты, общие стили и вариант A |
-| `public/art/` | Эмблема Fonkarda и игровая графика |
+| `public/art/` | Эмблема Fonkarda, игровая графика и папоротник `fern.png` |
+| `public/art/jungle/`, `scripts/foliage.mjs` | Лианы, пальмовые листья, кустики папоротника и подлесок в SVG. Файлы генерирует `node scripts/foliage.mjs` — меняйте параметры в скрипте и перезапускайте |
+| `src/variants/Jungle.tsx` | Слои зарослей вокруг обложки варианта B с параллаксом при прокрутке |
 
 ## Данные прототипа
 
