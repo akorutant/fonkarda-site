@@ -132,12 +132,42 @@ a{color:inherit}
 .footer-row strong{font:700 18px var(--serif);color:var(--bone)}
 
 /* ── Диалог ─────────────────────────────── */
-dialog{margin:auto;width:min(500px,calc(100vw - 32px));max-height:85vh;overflow:auto;padding:28px;border:1px solid var(--line);border-radius:14px;background:var(--deep);color:var(--bone);box-shadow:0 30px 80px #000a}
-dialog::backdrop{background:#020c0dcc;backdrop-filter:blur(3px)}
-dialog h2{font-size:36px;margin-bottom:14px}
+dialog{position:fixed;margin:auto;padding:0;width:min(560px,calc(100vw - 32px));max-height:min(88vh,920px);overflow:auto;overscroll-behavior:contain;border:1px solid var(--line);border-radius:22px;background:var(--deep);color:var(--bone);box-shadow:0 40px 120px #000c;scrollbar-width:thin;scrollbar-color:var(--canopy) transparent}
+dialog.wide{width:min(1120px,calc(100vw - 32px))}
+dialog[open]{animation:panel-in .45s cubic-bezier(.2,.8,.2,1)}
+dialog[open]::backdrop{animation:fade-in .35s ease}
+dialog::backdrop{background:#020c0dd9;backdrop-filter:blur(6px)}
+@keyframes panel-in{from{opacity:0;translate:0 24px;scale:.97}}
+@keyframes fade-in{from{opacity:0}}
+.panel-body{padding:clamp(28px,4vw,52px)}
+dialog.has-cover .panel-body{padding-top:clamp(24px,3vw,36px)}
+dialog h2{font-size:clamp(34px,4vw,52px);margin-bottom:18px;padding-right:48px}
+dialog.has-cover h2{padding-right:0}
 dialog p{color:var(--mist)}
-dialog form{margin-top:22px}
-.panel-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;margin-bottom:16px}
+.panel-close{position:sticky;top:0;z-index:2;height:0;display:flex;justify-content:flex-end}
+.panel-close button{display:grid;place-items:center;width:44px;height:44px;margin:16px 16px 0 0;border-radius:50%;background:#061719b3;border:1px solid var(--line);backdrop-filter:blur(8px);transition:background-color .2s,border-color .2s}
+.panel-close button:hover{border-color:var(--amber);color:var(--amber)}
+.panel-close svg{width:20px;height:20px}
+.panel-cover{display:block;width:100%;aspect-ratio:16/8;object-fit:cover;mask-image:linear-gradient(#000 70%,transparent)}
+.panel-meta{display:flex;gap:14px;margin-bottom:12px;font-size:14px}
+.panel-meta time{color:var(--amber)}
+.article{display:grid;gap:18px;max-width:38em}
+.article p{font-size:17px;line-height:1.7}
+.article .article-lede{font:500 italic clamp(20px,2vw,23px)/1.45 var(--serif);color:var(--bone)}
+
+/* Архив новостей: просторная сетка карточек */
+.archive-sub{max-width:36em;margin:-6px 0 clamp(28px,3.5vw,44px);font-size:17px}
+.archive{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:clamp(28px,3vw,40px) clamp(20px,2.4vw,32px)}
+.archive button{display:flex;flex-direction:column;gap:10px;width:100%;height:100%;text-align:left}
+.archive-img{display:block;overflow:hidden;border-radius:14px;margin-bottom:8px;aspect-ratio:16/10;background:var(--canopy)}
+.archive-img img{width:100%;height:100%;object-fit:cover;transition:scale .6s cubic-bezier(.2,.8,.2,1),filter .3s}
+.archive button:hover .archive-img img{scale:1.06;filter:brightness(1.1)}
+.archive-meta{display:flex;gap:12px;font-size:13px;color:var(--mist)}
+.archive-meta time{color:var(--amber)}
+.archive strong{font:500 26px/1.12 var(--serif);transition:color .2s}
+.archive button:hover strong{color:var(--amber)}
+.archive-text{color:var(--mist);font-size:15px;line-height:1.55}
+@media (prefers-reduced-motion:reduce){dialog[open],dialog[open]::backdrop{animation:none}.archive-img img{transition:none}}
 .dossier .mini{display:flex;flex-direction:column;align-items:start;gap:6px}
 .dossier .banner{width:100%;height:120px;object-fit:cover;border-radius:8px}
 .dossier .portrait{position:relative;display:grid;place-items:center;width:72px;height:72px;margin:-36px 0 4px 16px;border:5px solid var(--deep);border-radius:50%;font:700 30px var(--serif)}
@@ -182,3 +212,4 @@ dialog form{margin-top:22px}
 .variant-switch a{padding:6px 12px;border-radius:999px;text-decoration:none;color:var(--mist)}
 .variant-switch a[aria-current]{background:var(--amber);color:#1c1206;font-weight:600}
 .topbar-discord,.vb-discord{text-decoration:none}
+.article .text-link{justify-self:start;margin-top:8px}

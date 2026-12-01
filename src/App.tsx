@@ -28,7 +28,7 @@ export default function App() {
       <img className="footer-roots" src={art('roots.png')} alt="" width="1500" height="500"/>
       <div className="footer-row">
         <p><strong>Fonkarda</strong> — фанатское сообщество, не связанное с разработчиками Beasts of Bermuda.</p>
-        <p>Цифры онлайна и рейтинга на этой странице пока демонстрационные.</p>
+        <p>Цифры онлайна и рейтинга пока демонстрационные. Скриншоты игры — Sastrei Studios, страница Beasts of Bermuda в Steam.</p>
       </div>
     </footer>
     {panel && <Panel content={panel} close={()=>setPanel(null)}/>}

@@ -1,23 +1,18 @@
 import {useState} from 'react'
-import {ArrowRight,Crown,Leaf,Users,Activity} from 'lucide-react'
+import {Crown,Leaf,Users,Activity} from 'lucide-react'
 import {server} from '../components/Hero'
 import {DISCORD_INVITE,art} from '../lib/site'
 import {DiscordIcon} from '../components/DiscordIcon'
-import {Panel,type PanelContent,type OpenPanel} from '../components/Panel'
+import {Panel,type PanelContent} from '../components/Panel'
 import {Steps} from '../components/Steps'
-import {news} from '../features/news/data'
+import {NewsCarousel} from '../features/news/Carousel'
+import {openArchive} from '../features/news/Archive'
 import {players} from '../features/players/data'
 import {PlayerCard} from '../features/players/PlayerCard'
 import '../dashboard.css'
 
-type Item=typeof news[number]
-function read(open:OpenPanel,n:Item) {
-  open({title:n.title,body:<><img className="panel-photo" src={art(n.image+'.jpg')} alt=""/><p>{n.summary} {n.detail}</p></>})
-}
-
 export default function DashboardApp() {
   const [panel,setPanel]=useState<PanelContent|null>(null)
-  const [lead,...rest]=news
   const podium=players.slice(0,3)
   return <div className="vb">
     <a className="skip" href="#main">Перейти к содержимому</a>
@@ -42,23 +37,8 @@ export default function DashboardApp() {
       <div className="vb-grid">
         <section id="news" className="vb-panel vb-news" aria-labelledby="vb-news-title">
           <div className="vb-head"><h2 id="vb-news-title"><Leaf aria-hidden="true"/>Новости острова</h2>
-            <button className="vb-more" onClick={()=>setPanel({title:'Все новости',body:news.map(n=><article key={n.title}><h3>{n.title}</h3><p>{n.date}. {n.summary}</p></article>)})}>Все новости</button></div>
-          <article className="vb-lead">
-            <img src={art(lead.image+'.jpg')} alt="Стая спинозавров на скале у воды" width="1600" height="900"/>
-            <div>
-              <p className="news-meta"><time>{lead.date}</time>{lead.category}</p>
-              <h3>{lead.title}</h3>
-              <p className="vb-muted">{lead.summary}</p>
-              <button className="text-link" onClick={()=>read(setPanel,lead)}>Читать полностью</button>
-            </div>
-          </article>
-          <ul className="vb-minor">
-            {rest.map(n=><li key={n.title}><button onClick={()=>read(setPanel,n)}>
-              <img src={art(n.image+'.jpg')} alt="" width="160" height="90"/>
-              <span><time>{n.date}</time><strong>{n.title}</strong><span className="vb-muted">{n.summary}</span></span>
-              <ArrowRight className="vb-go" aria-hidden="true"/>
-            </button></li>)}
-          </ul>
+            <button className="vb-more" onClick={()=>openArchive(setPanel)}>Все новости</button></div>
+          <NewsCarousel open={setPanel} blocked={!!panel}/>
         </section>
 
         <section className="vb-panel vb-online" aria-labelledby="vb-online-title">
@@ -91,7 +71,7 @@ export default function DashboardApp() {
       <img className="footer-roots" src={art('roots.png')} alt="" width="1500" height="500"/>
       <div className="footer-row">
         <p><strong>Fonkarda</strong> — фанатское сообщество, не связанное с разработчиками Beasts of Bermuda.</p>
-        <p>Цифры онлайна и рейтинга на этой странице пока демонстрационные.</p>
+        <p>Цифры онлайна и рейтинга пока демонстрационные. Скриншоты игры — Sastrei Studios, страница Beasts of Bermuda в Steam.</p>
       </div>
     </footer>
     {panel && <Panel content={panel} close={()=>setPanel(null)}/>}
