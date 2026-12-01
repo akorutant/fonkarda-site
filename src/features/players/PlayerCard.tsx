@@ -1,7 +1,9 @@
+import {art} from '../../lib/site'
 import type {Player} from './data'
 export function PlayerCard({player:p,rank}:{player:Player;rank:number}) {
-  return <><img className="banner" src={'/art/'+p.image+'.jpg'} alt=""/>
+  return <><img className="banner" src={art(p.image+'.jpg')} alt=""/>
     <span className="portrait" style={{background:p.tint}}>{p.name[0]}<i className={p.away?'away':''}/></span>
-    <strong>{p.name}</strong><small>@{p.name.toLowerCase()} · {p.away?'Отошёл':'В сети'}</small>
-    <span className="role">{p.role}</span><span className="metric"><b>#{rank}</b><span>{p.hours} ч в голосовых</span></span></>
+    <p className="card-handle">@{p.name.toLowerCase()}, {p.away?'отошёл':'в сети'}</p>
+    <p className="card-role">{p.role}</p>
+    <p className="card-metric"><span>Место в рейтинге: {rank}</span><span>{p.hours} ч в голосовых</span></p></>
 }

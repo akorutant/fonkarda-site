@@ -1,16 +1,24 @@
-import {Crown} from 'lucide-react'
-import {useState} from 'react'
 import type {OpenPanel} from '../../components/Panel'
 import {players} from './data'
 import {PlayerCard} from './PlayerCard'
 
-export function Players({open,blocked}:{open:OpenPanel;blocked:boolean}) {
-  const [paused,setPaused]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches)
-  return <section id="players" className="players glass">
-    <div className="head"><h2><Crown/>Активные игроки</h2><button onClick={()=>open({title:"Рейтинг за неделю",body:<ol>{players.map((p,i)=><li key={p.name}>#{i+1}　{p.name} · {p.hours} ч</li>)}</ol>})}>Весь рейтинг ↗</button></div><p>По времени в голосовых каналах Discord за неделю</p>
-    <div className="ranking"><div className="ribbon" style={{animationPlayState:paused||blocked?'paused':'running'}}>
-    {[0,1].map(copy=><div className="rank-group" key={copy} aria-hidden={copy===1}>{players.map((p,i)=>
-      <button className="mini" key={p.name} tabIndex={copy===1?-1:0} onClick={()=>open({title:p.name,profile:true,body:<div className="mini"><PlayerCard player={p} rank={i+1}/></div>})}>
-        <PlayerCard player={p} rank={i+1}/></button>)}</div>)}</div></div>
-    <button onClick={()=>setPaused(!paused)}>{paused?'Продолжить прокрутку':'Приостановить прокрутку'}</button></section>
+export function Players({open}:{open:OpenPanel}) {
+  const top=Math.max(...players.map(p=>p.hours))
+  return <section id="players" className="section players" aria-labelledby="players-title">
+    <div className="players-head">
+      <h2 id="players-title">Кто чаще всех в стае</h2>
+      <p>Часы в голосовых каналах Discord за последние 7 дней.</p>
+    </div>
+    <ol className="board">
+      {players.map((p,i)=><li key={p.name} className={i===0?'leader':undefined}>
+        <button onClick={()=>open({title:p.name,profile:true,body:<div className="mini"><PlayerCard player={p} rank={i+1}/></div>})}>
+          <span className="board-rank">{i+1}</span>
+          <span className="board-avatar" style={{background:p.tint}} aria-hidden="true">{p.name[0]}</span>
+          <span className="board-name"><strong>{p.name}</strong><small>{p.role}</small></span>
+          <span className="board-bar" aria-hidden="true"><i style={{width:`${p.hours/top*100}%`}}/></span>
+          <span className="board-hours">{p.hours} ч</span>
+        </button>
+      </li>)}
+    </ol>
+  </section>
 }
